@@ -109,6 +109,60 @@
     .then(render)
     .catch(function () { render({ sections: [] }); });
 
+  /* ——— filter chips (نماذج تصميم) ——— */
+  var AR_D = ['\u0660','\u0661','\u0662','\u0663','\u0664','\u0665','\u0666','\u0667','\u0668','\u0669'];
+  function arNum(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return AR_D[+d]; });
+  }
+
+  function buildFilter(sec, grid, items, countEl, allCountTxt) {
+    var order = [], counts = {}, i, g;
+    for (i = 0; i < items.length; i++) {
+      g = items[i].group;
+      if (!g) continue;
+      if (counts[g] == null) { counts[g] = 0; order.push(g); }
+      counts[g]++;
+    }
+    if (order.length < 2) return;
+
+    var figs = Array.prototype.slice.call(grid.children);
+    var bar = el('div', 'filter-bar');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'فلترة النماذج');
+
+    function chip(label, value, count, on) {
+      var b = el('button', 'chip');
+      b.type = 'button';
+      b.setAttribute('data-filter', value);
+      b.appendChild(el('span', 'chip-t', label));
+      b.appendChild(el('span', 'chip-n', arNum(count)));
+      if (on) { b.className += ' is-on'; b.setAttribute('aria-pressed', 'true'); }
+      b.addEventListener('click', function () { apply(value, b); });
+      return b;
+    }
+
+    function apply(value, activeBtn) {
+      var kids = bar.children, shown = 0;
+      for (var k = 0; k < kids.length; k++) {
+        var on = kids[k] === activeBtn;
+        kids[k].classList.toggle('is-on', on);
+        kids[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      for (var j = 0; j < items.length; j++) {
+        var fig = figs[j];
+        if (!fig) continue;
+        var ok = value === '*' || items[j].group === value;
+        fig.classList.toggle('is-hidden', !ok);
+        if (ok) { shown++; fig.classList.add('in'); }
+      }
+      if (countEl) countEl.textContent = value === '*' ? allCountTxt : (arNum(shown) + ' نموذج');
+    }
+
+    bar.appendChild(chip('الكل', '*', items.length, true));
+    order.forEach(function (key) { bar.appendChild(chip(key, key, counts[key], false)); });
+    sec.insertBefore(bar, grid);
+  }
+
   function render(data) {
     var bySrc = {};
     (data.sections || []).forEach(function (s) {
@@ -127,13 +181,15 @@
       var s = el('section', 'work-section');
       s.id = sec.id;
 
+      var countEl = null;
       var head = el('div', 'sec-head');
       var top = el('div', 'sec-top');
       top.appendChild(el('h2', 'sec-title', sec.title));
       if (sec.count !== false) {
         var n = (sec.items || []).length;
         var countTxt = sec.countText || (n ? n + ' أعمال' : '');
-        top.appendChild(el('span', 'sec-count', countTxt));
+        countEl = el('span', 'sec-count', countTxt);
+        top.appendChild(countEl);
       }
       head.appendChild(top);
       if (sec.desc) head.appendChild(el('p', 'sec-desc', sec.desc));
@@ -155,6 +211,10 @@
         items.forEach(function (item) { grid.appendChild(makeCard(item, cardOpts)); });
       }
       s.appendChild(grid);
+
+      if (sec.layout === 'gallery' && items.length > 1) {
+        buildFilter(s, grid, items, countEl, sec.countText || (items.length + ' أعمال'));
+      }
 
       sectionsWrap.appendChild(s);
     });

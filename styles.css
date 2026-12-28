@@ -266,6 +266,27 @@ a{color:inherit;text-decoration:none}
 @media (max-width:1100px){
   .grid.is-gallery{grid-template-columns:repeat(3,1fr)}
 }
+
+/* --- filter chips (نماذج تصميم) --- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(18px,2.6vw,28px)}
+.chip{
+  appearance:none;-webkit-appearance:none;background:transparent;
+  border:1px solid var(--line);border-radius:999px;cursor:pointer;
+  color:#b6b0a5;font-family:var(--body);font-weight:500;font-size:13px;line-height:1;
+  padding:10px 14px;display:inline-flex;align-items:center;gap:7px;
+  transition:color .22s var(--ease),border-color .22s var(--ease),background .22s var(--ease);
+}
+.chip:hover{color:var(--paper);border-color:rgba(243,239,231,.34)}
+.chip-n{font-size:10.5px;color:var(--muted);letter-spacing:.02em;transition:color .22s var(--ease)}
+.chip.is-on{background:var(--accent);border-color:var(--accent);color:#0a0a0b}
+.chip.is-on .chip-n{color:rgba(10,10,11,.6)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid.is-gallery .card.is-hidden{display:none}
+@media (max-width:760px){
+  .filter-bar{gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .filter-bar::-webkit-scrollbar{display:none}
+  .chip{font-size:12px;padding:8px 12px;flex:none}
+}
 @media (max-width:760px){
   .grid.is-gallery{grid-template-columns:repeat(2,1fr);gap:10px}
   .grid.is-gallery .card-title{font-size:11px}
