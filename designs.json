@@ -1,7 +1,7 @@
 {
   "featured": [
     "d1-khaled-sakr.jpg",
-    "d5-qada-cafe.jpg",
+    "d5-qada-signboard.jpg",
     "d3-clinic-poster.jpg"
   ],
   "sections": [
@@ -13,12 +13,12 @@
         {
           "src": "d1-khaled-sakr.jpg",
           "title": "مستر خالد صقر",
-          "meta": "فيزياء — بوستر مراجعة"
+          "meta": "الفيزياء — المراجعة النهائية"
         },
         {
           "src": "d2-mohamed-salah.jpg",
           "title": "مستر محمد صلاح",
-          "meta": "لغة عربية — بوستر مراجعة"
+          "meta": "اللغة العربية — المراجعة النهائية"
         }
       ]
     },
@@ -34,8 +34,8 @@
         },
         {
           "src": "d4-doctor-ai.jpg",
-          "title": "بورتريه طبيب",
-          "meta": "تصميم بالـ AI"
+          "title": "بورتريه الطبيب",
+          "meta": "جزء من هوية العيادة"
         }
       ]
     },
@@ -45,9 +45,14 @@
       "desc": "هويات ومطبوعات لمطاعم وكافيهات — من الاسم للكوب.",
       "items": [
         {
-          "src": "d5-qada-cafe.jpg",
+          "src": "d5-qada-signboard.jpg",
           "title": "قِعدة",
-          "meta": "قهوة على مهل — هوية كافيه"
+          "meta": "قهوة على مهل — واجهة الكافيه"
+        },
+        {
+          "src": "d6-qada-logo.jpg",
+          "title": "قِعدة",
+          "meta": "قهوة على مهل — الهوية"
         }
       ]
     }
