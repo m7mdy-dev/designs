@@ -253,3 +253,19 @@ a{color:inherit;text-decoration:none}
 @media (max-width:400px){
   .grid{grid-template-columns:1fr}
 }
+
+
+/* --- gallery grid (نماذج تصميم) --- */
+.grid.is-gallery{grid-template-columns:repeat(4,1fr);gap:14px}
+.grid.is-gallery .card-media{aspect-ratio:1/1;background:#0e0e10}
+.grid.is-gallery .card-media img{object-fit:contain;transform:none}
+.grid.is-gallery .card:hover .card-media img{transform:none;opacity:.94}
+.grid.is-gallery .card figcaption{padding:9px 11px 11px}
+.grid.is-gallery .card-title{font-size:12.5px;color:#d8d2c8}
+@media (max-width:1100px){
+  .grid.is-gallery{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:760px){
+  .grid.is-gallery{grid-template-columns:repeat(2,1fr);gap:10px}
+  .grid.is-gallery .card-title{font-size:11px}
+}

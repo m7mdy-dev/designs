@@ -25,7 +25,7 @@
 
     var img = new Image();
     img.alt = item.title ? (item.title + (item.meta ? ' — ' + item.meta : '')) : 'تصميم';
-    img.loading = 'eager';
+    img.loading = opts.lazy ? 'lazy' : 'eager';
     img.decoding = 'async';
     img.addEventListener('error', function () {
       fig.classList.add('is-empty');
@@ -132,7 +132,8 @@
       top.appendChild(el('h2', 'sec-title', sec.title));
       if (sec.count !== false) {
         var n = (sec.items || []).length;
-        top.appendChild(el('span', 'sec-count', n ? n + ' أعمال' : ''));
+        var countTxt = sec.countText || (n ? n + ' أعمال' : '');
+        top.appendChild(el('span', 'sec-count', countTxt));
       }
       head.appendChild(top);
       if (sec.desc) head.appendChild(el('p', 'sec-desc', sec.desc));
@@ -140,6 +141,7 @@
 
       var grid = el('div', 'grid');
       var items = sec.items || [];
+      if (sec.layout === 'gallery') grid.classList.add('is-gallery');
       if (items.length === 1) {
         grid.classList.add('is-solo');
         grid.appendChild(makeCard(items[0], { bare: true }));
@@ -149,7 +151,8 @@
         if (items[0].meta) panel.appendChild(el('p', 'solo-meta', items[0].meta));
         grid.appendChild(panel);
       } else {
-        items.forEach(function (item) { grid.appendChild(makeCard(item)); });
+        var cardOpts = sec.layout === 'gallery' ? { lazy: true } : {};
+        items.forEach(function (item) { grid.appendChild(makeCard(item, cardOpts)); });
       }
       s.appendChild(grid);
 
